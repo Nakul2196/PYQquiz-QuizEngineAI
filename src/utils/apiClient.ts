@@ -1,8 +1,13 @@
 // API client for Python backend
 
-// Use relative /api path for Vercel deployment, fallback to localhost for development
+// Use relative path for Vercel deployment, fallback to localhost for development
 const API_URL = import.meta.env.VITE_API_URL || 
   (import.meta.env.MODE === 'production' ? '' : 'http://localhost:8000');
+
+// Log API URL in development
+if (import.meta.env.DEV) {
+  console.log('API_URL:', API_URL, 'MODE:', import.meta.env.MODE);
+}
 
 export interface ParseResult {
   success: boolean;
@@ -74,10 +79,13 @@ export const parseImagesWithBackend = async (
 
 export const checkBackendHealth = async (): Promise<boolean> => {
   try {
-    const response = await fetch(`${API_URL}/`);
+    // Try API root first, fallback to health endpoint
+    const endpoint = import.meta.env.MODE === 'production' ? '/api' : `${API_URL}`;
+    const response = await fetch(endpoint);
     const data = await response.json();
     return data.status === 'running';
   } catch (error) {
+    console.error('Backend health check failed:', error);
     return false;
   }
 };
