@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'SF Pro Display', 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50;
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  /* Premium Button Styles */
+  .btn-primary {
+    @apply relative overflow-hidden;
+    @apply bg-gradient-to-r from-accent to-accent-dark;
+    @apply text-white font-semibold;
+    @apply py-3.5 px-8 rounded-2xl;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:scale-[1.02] active:scale-[0.98];
+    @apply disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+  
+  .btn-primary:hover:not(:disabled) {
+    @apply brightness-110;
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0;
+    @apply transition-opacity duration-300;
+    transform: translateX(-100%);
+  }
+
+  .btn-primary:hover:not(:disabled)::before {
+    @apply opacity-20;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50;
+    @apply text-dark font-semibold;
+    @apply py-3.5 px-8 rounded-2xl;
+    @apply border-2 border-gray-200 hover:border-accent;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-gray-600 hover:text-accent;
+    @apply font-medium;
+    @apply py-2 px-4 rounded-xl;
+    @apply hover:bg-gray-50;
+    @apply transition-all duration-200;
+  }
+  
+  /* Premium Card Styles */
+  .card {
+    @apply bg-white/80 backdrop-blur-sm;
+    @apply rounded-3xl;
+    @apply p-8 border border-gray-100;
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-interactive {
+    @apply card cursor-pointer;
+    @apply hover:scale-[1.01] hover:border-accent/20;
+  }
+
+  .card-glass {
+    @apply bg-white/70 backdrop-blur-md;
+    @apply rounded-3xl;
+    @apply p-8 border border-white/60;
+  }
+  
+  /* Premium Input Styles */
+  .input-field {
+    @apply w-full px-5 py-3.5;
+    @apply bg-white border-2 border-gray-200;
+    @apply rounded-2xl;
+    @apply text-dark placeholder:text-gray-400;
+    @apply focus:border-accent focus:ring-4 focus:ring-accent/10;
+    @apply focus:outline-none;
+    @apply transition-all duration-200;
+  }
+
+  .input-field:hover:not(:focus) {
+    @apply border-gray-300;
+  }
+
+  /* Custom Loading Animation */
+  .loading-dots {
+    @apply inline-flex space-x-2;
+  }
+
+  .loading-dots span {
+    @apply w-2 h-2 bg-accent rounded-full;
+    animation: bounce 1.4s infinite ease-in-out both;
+  }
+
+  .loading-dots span:nth-child(1) {
+    animation-delay: -0.32s;
+  }
+
+  .loading-dots span:nth-child(2) {
+    animation-delay: -0.16s;
+  }
+
+  @keyframes bounce {
+    0%, 80%, 100% {
+      transform: scale(0);
+    }
+    40% {
+      transform: scale(1);
+    }
+  }
+
+  /* Custom Progress Bar */
+  .progress-bar {
+    @apply relative h-2 bg-gray-100 rounded-full overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply absolute inset-y-0 left-0;
+    @apply bg-gradient-to-r from-accent via-accent-light to-accent;
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .progress-bar-fill::after {
+    content: '';
+    @apply absolute inset-0;
+    @apply bg-gradient-to-r from-transparent via-white to-transparent;
+    @apply opacity-30;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1;
+    @apply text-xs font-semibold rounded-full;
+    @apply transition-all duration-200;
+  }
+
+  .badge-accent {
+    @apply bg-accent/10 text-accent;
+    @apply hover:bg-accent/20;
+  }
+
+  .badge-success {
+    @apply bg-green-50 text-green-600;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-50 text-yellow-600;
+  }
+
+  .badge-error {
+    @apply bg-red-50 text-red-600;
+  }
+
+  /* Glassy Effect */
+  .glass-effect {
+    @apply bg-white/60 backdrop-blur-xl;
+    @apply border border-white/80;
+  }
+
+  /* Smooth Page Transitions */
+  .page-enter {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .page-exit {
+    animation: slideDown 0.3s ease-in;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+  @apply hover:bg-accent;
+  @apply transition-colors duration-200;
+}
+
+/* Selection Styling */
+::selection {
+  @apply bg-accent/20 text-accent-dark;
+}
+
