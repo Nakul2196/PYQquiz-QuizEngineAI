@@ -82,25 +82,28 @@ Get your API key: https://makersuite.google.com/app/apikey
 
 ## 🌐 Deployment
 
-### **Deploy to Render (100% Free):**
+### **Deploy to Render (100% Free) - 3 Simple Steps:**
 
-1. Push to GitHub
-2. Go to: https://render.com → Sign up with GitHub
-3. **Deploy Backend:**
-   - New + → Web Service
-   - Root Directory: `backend`
-   - Build: `pip install -r requirements.txt`
-   - Start: `uvicorn app:app --host 0.0.0.0 --port $PORT`
-   - Add env: `GEMINI_API_KEY`
-4. **Deploy Frontend:**
-   - New + → Static Site
-   - Build: `npm install && npm run build`
-   - Publish: `dist`
-   - Add env: `VITE_API_URL` = your backend URL
+#### **1. Deploy Backend:**
+- Go to: https://render.com → New + → Web Service
+- Build: `pip install -r requirements.txt`
+- Start: `cd backend && uvicorn app:app --host 0.0.0.0 --port $PORT`
+- Add env: `GEMINI_API_KEY` = Your API key
+- Copy the backend URL
 
-### **Detailed Guide:**
+#### **2. Deploy Frontend:**
+- New + → Static Site
+- Build: `npm install && npm run build`
+- Publish: `dist`
+- Add env: `VITE_API_URL` = Your backend URL
 
-See **`RENDER_DEPLOY.md`** for complete step-by-step instructions!
+#### **3. Test!**
+- Visit your frontend URL
+- Upload PDF and take a quiz!
+
+### **📖 Complete Guide:**
+
+See **`DEPLOYMENT_RENDER.md`** for detailed step-by-step instructions with all commands!
 
 ---
 
