@@ -462,7 +462,7 @@ Your answer (A, B, C, or D):"""
 async def root():
     return {"message": "PYQ AutoTest API", "status": "running"}
 
-@app.post("/api/parse-pdf")
+@app.post("/parse-pdf")
 async def parse_pdf(
     file: UploadFile = File(...),
     use_ai: bool = Form(False)
@@ -522,7 +522,7 @@ async def parse_pdf(
             }
         )
 
-@app.post("/api/parse-images")
+@app.post("/parse-images")
 async def parse_images(
     files: List[UploadFile] = File(...),
     use_ai: bool = Form(False)

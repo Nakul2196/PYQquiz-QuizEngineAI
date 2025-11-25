@@ -1,8 +1,7 @@
 // API client for Python backend
 
-// Use relative path for Vercel deployment, fallback to localhost for development
-const API_URL = import.meta.env.VITE_API_URL || 
-  (import.meta.env.MODE === 'production' ? '' : 'http://localhost:8000');
+// Use environment variable or fallback to localhost for development
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 // Log API URL in development
 if (import.meta.env.DEV) {
@@ -31,7 +30,7 @@ export const parsePDFWithBackend = async (
     formData.append('file', file);
     formData.append('use_ai', useAI.toString());
     
-    const response = await fetch(`${API_URL}/api/parse-pdf`, {
+    const response = await fetch(`${API_URL}/parse-pdf`, {
       method: 'POST',
       body: formData,
     });
@@ -61,7 +60,7 @@ export const parseImagesWithBackend = async (
     });
     formData.append('use_ai', useAI.toString());
     
-    const response = await fetch(`${API_URL}/api/parse-images`, {
+    const response = await fetch(`${API_URL}/parse-images`, {
       method: 'POST',
       body: formData,
     });
@@ -79,9 +78,7 @@ export const parseImagesWithBackend = async (
 
 export const checkBackendHealth = async (): Promise<boolean> => {
   try {
-    // Try API root first, fallback to health endpoint
-    const endpoint = import.meta.env.MODE === 'production' ? '/api' : `${API_URL}`;
-    const response = await fetch(endpoint);
+    const response = await fetch(`${API_URL}/`);
     const data = await response.json();
     return data.status === 'running';
   } catch (error) {

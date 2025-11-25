@@ -82,20 +82,25 @@ Get your API key: https://makersuite.google.com/app/apikey
 
 ## 🌐 Deployment
 
-### **Deploy to Vercel:**
+### **Deploy to Render (100% Free):**
 
 1. Push to GitHub
-2. Import to Vercel: https://vercel.com/new
-3. Configure:
-   - Framework: **Vite**
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-4. Add environment variables (if using AI)
-5. Deploy!
+2. Go to: https://render.com → Sign up with GitHub
+3. **Deploy Backend:**
+   - New + → Web Service
+   - Root Directory: `backend`
+   - Build: `pip install -r requirements.txt`
+   - Start: `uvicorn app:app --host 0.0.0.0 --port $PORT`
+   - Add env: `GEMINI_API_KEY`
+4. **Deploy Frontend:**
+   - New + → Static Site
+   - Build: `npm install && npm run build`
+   - Publish: `dist`
+   - Add env: `VITE_API_URL` = your backend URL
 
-### **One-Click Deploy:**
+### **Detailed Guide:**
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=YOUR_REPO_URL)
+See **`RENDER_DEPLOY.md`** for complete step-by-step instructions!
 
 ---
 
