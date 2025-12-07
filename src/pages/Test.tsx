@@ -87,19 +87,19 @@ const Test = () => {
   const isLastQuestion = currentQuestionIndex === questions.length - 1;
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-8">
+    <div className="min-h-screen pb-8">
       {/* Top Bar */}
-      <div className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10">
+      <div className="glass-effect border-b border-slate-700/40 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <h2 className="text-lg font-semibold text-gray-900">
+              <h2 className="text-lg font-semibold text-white">
                 PYQ Test in Progress
               </h2>
-              <span className="text-sm text-gray-600">
+              <span className="text-sm text-slate-400">
                 {userAnswers.size} of {questions.length} answered
               </span>
-              <span className="text-xs text-green-600 font-semibold ml-3 px-2 py-1 bg-green-50 rounded">
+              <span className="text-xs text-green-400 font-semibold ml-3 px-2 py-1 bg-green-500/20 border border-green-500/30 rounded">
                  ALL {questions.length} questions included
               </span>
             </div>
@@ -142,17 +142,17 @@ const Test = () => {
                   onClick={() => setCurrentQuestion(idx)}
                   className={`w-8 h-8 rounded-full text-xs font-semibold transition-all ${
                     idx === currentQuestionIndex
-                      ? 'bg-primary text-white ring-2 ring-primary ring-offset-2'
+                      ? 'bg-accent text-white ring-2 ring-accent ring-offset-2 ring-offset-slate-900'
                       : userAnswers.has(q.id)
                       ? 'bg-green-500 text-white'
-                      : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
+                      : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
                   }`}
                 >
                   {idx + 1}
                 </button>
               ))}
               {questions.length > 10 && (
-                <span className="text-gray-400 px-2">...</span>
+                <span className="text-slate-500 px-2">...</span>
               )}
             </div>
           </div>
@@ -160,7 +160,7 @@ const Test = () => {
           {isLastQuestion ? (
             <button
               onClick={handleSubmit}
-              className="btn-primary flex items-center space-x-2 bg-green-600 hover:bg-green-700"
+              className="btn-primary flex items-center space-x-2 !bg-green-600 hover:!bg-green-700"
             >
               <CheckCircle className="w-5 h-5" />
               <span>Submit Test</span>
@@ -178,7 +178,7 @@ const Test = () => {
 
         {/* Question Grid Navigator */}
         <div className="mt-8 card max-w-4xl mx-auto">
-          <h3 className="text-sm font-semibold text-gray-700 mb-4">
+          <h3 className="text-sm font-semibold text-slate-300 mb-4">
             Question Navigator
           </h3>
           <div className="grid grid-cols-10 gap-2">
@@ -188,10 +188,10 @@ const Test = () => {
                 onClick={() => setCurrentQuestion(idx)}
                 className={`aspect-square rounded-lg text-sm font-semibold transition-all ${
                   idx === currentQuestionIndex
-                    ? 'bg-primary text-white ring-2 ring-primary ring-offset-2'
+                    ? 'bg-accent text-white ring-2 ring-accent ring-offset-2 ring-offset-slate-800'
                     : userAnswers.has(q.id)
                     ? 'bg-green-500 text-white hover:bg-green-600'
-                    : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
+                    : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
                 }`}
               >
                 {idx + 1}
@@ -201,15 +201,15 @@ const Test = () => {
           <div className="mt-4 flex items-center justify-center space-x-6 text-xs">
             <div className="flex items-center space-x-2">
               <div className="w-4 h-4 bg-green-500 rounded"></div>
-              <span className="text-gray-600">Answered</span>
+              <span className="text-slate-400">Answered</span>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="w-4 h-4 bg-gray-200 rounded"></div>
-              <span className="text-gray-600">Not Answered</span>
+              <div className="w-4 h-4 bg-slate-700 rounded"></div>
+              <span className="text-slate-400">Not Answered</span>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="w-4 h-4 bg-primary rounded"></div>
-              <span className="text-gray-600">Current</span>
+              <div className="w-4 h-4 bg-accent rounded"></div>
+              <span className="text-slate-400">Current</span>
             </div>
           </div>
         </div>

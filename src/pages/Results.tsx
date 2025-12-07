@@ -95,10 +95,10 @@ const Results = () => {
     const userAnswer = userAnswers.get(currentQuestion.id);
 
     return (
-      <div className="min-h-screen bg-gray-50 py-8">
+      <div className="min-h-screen py-8">
         <div className="max-w-5xl mx-auto px-4">
           <div className="mb-6 flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-gray-900">Review Answers</h2>
+            <h2 className="text-2xl font-bold text-white">Review Answers</h2>
             <button
               onClick={() => setReviewMode(false)}
               className="btn-secondary"
@@ -126,7 +126,7 @@ const Results = () => {
             >
               Previous
             </button>
-            <span className="text-gray-600">
+            <span className="text-slate-400">
               {currentReviewIndex + 1} of {questions.length}
             </span>
             <button
@@ -147,40 +147,40 @@ const Results = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Results Report */}
-        <div id="results-report" className="bg-white rounded-2xl shadow-lg p-8 mb-8">
+        <div id="results-report" className="card p-8 mb-8">
           {/* Header */}
-          <div className="text-center mb-8 pb-8 border-b border-gray-200">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 rounded-full mb-4">
-              <Trophy className="w-10 h-10 text-primary" />
+          <div className="text-center mb-8 pb-8 border-b border-slate-700/50">
+            <div className="inline-flex items-center justify-center w-20 h-20 bg-accent/20 border border-accent/30 rounded-full mb-4">
+              <Trophy className="w-10 h-10 text-accent-light" />
             </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">
+            <h1 className="text-4xl font-bold text-white mb-2">
               Test Completed!
             </h1>
-            <p className="text-gray-600">
+            <p className="text-slate-400">
               Here's your performance summary
             </p>
           </div>
 
           {/* AI Mode Badge */}
           {useAIPredictions && aiPredictedCount > 0 && (
-            <div className="mb-6 p-4 bg-gradient-to-r from-purple-50 to-blue-50 border-2 border-purple-200 rounded-xl">
+            <div className="mb-6 p-4 bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-500/30 rounded-xl">
               <div className="flex flex-col items-center justify-center space-y-2">
                 <div className="flex items-center space-x-2">
                   <span className="text-2xl">🤖</span>
                   <div className="text-center">
-                    <p className="text-sm font-semibold text-purple-900">
+                    <p className="text-sm font-semibold text-purple-300">
                       AI-Evaluated Test
                     </p>
-                    <p className="text-xs text-purple-700">
+                    <p className="text-xs text-purple-400">
                       {aiPredictedCount} questions evaluated by Gemini AI
                     </p>
                   </div>
                   <span className="text-2xl">✨</span>
                 </div>
-                <p className="text-xs text-purple-600 text-center max-w-xl">
+                <p className="text-xs text-purple-400/80 text-center max-w-xl">
                   Your answers were automatically evaluated by AI. Review below to see AI's predictions and your performance.
                 </p>
               </div>
@@ -189,7 +189,7 @@ const Results = () => {
 
           {/* Score Cards */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-            <div className="card bg-gradient-to-br from-primary to-primary-dark text-white">
+            <div className="bg-gradient-to-br from-accent to-accent-dark rounded-2xl p-6 text-white shadow-lg shadow-accent/20">
               <div className="flex items-center space-x-3">
                 <Target className="w-8 h-8" />
                 <div>
@@ -201,7 +201,7 @@ const Results = () => {
               </div>
             </div>
 
-            <div className="card bg-gradient-to-br from-green-500 to-green-600 text-white">
+            <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 text-white shadow-lg shadow-green-500/20">
               <div className="flex items-center space-x-3">
                 <Trophy className="w-8 h-8" />
                 <div>
@@ -213,7 +213,7 @@ const Results = () => {
               </div>
             </div>
 
-            <div className="card bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+            <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg shadow-blue-500/20">
               <div className="flex items-center space-x-3">
                 <Clock className="w-8 h-8" />
                 <div>
@@ -225,7 +225,7 @@ const Results = () => {
               </div>
             </div>
 
-            <div className="card bg-gradient-to-br from-orange-500 to-orange-600 text-white">
+            <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-6 text-white shadow-lg shadow-orange-500/20">
               <div className="flex items-center space-x-3">
                 <Clock className="w-8 h-8" />
                 <div>
@@ -240,21 +240,21 @@ const Results = () => {
 
           {/* Performance Breakdown */}
           <div className="mb-8">
-            <h3 className="text-xl font-semibold text-gray-900 mb-4">
+            <h3 className="text-xl font-semibold text-white mb-4">
               Performance Breakdown
             </h3>
             <div className="grid grid-cols-3 gap-4">
-              <div className="p-4 bg-green-50 rounded-lg border-2 border-green-200">
-                <p className="text-2xl font-bold text-green-700">{score.correct}</p>
-                <p className="text-sm text-green-600">Correct</p>
+              <div className="p-4 bg-green-500/10 rounded-xl border border-green-500/30">
+                <p className="text-2xl font-bold text-green-400">{score.correct}</p>
+                <p className="text-sm text-green-400/80">Correct</p>
               </div>
-              <div className="p-4 bg-red-50 rounded-lg border-2 border-red-200">
-                <p className="text-2xl font-bold text-red-700">{incorrect}</p>
-                <p className="text-sm text-red-600">Incorrect</p>
+              <div className="p-4 bg-red-500/10 rounded-xl border border-red-500/30">
+                <p className="text-2xl font-bold text-red-400">{incorrect}</p>
+                <p className="text-sm text-red-400/80">Incorrect</p>
               </div>
-              <div className="p-4 bg-gray-50 rounded-lg border-2 border-gray-200">
-                <p className="text-2xl font-bold text-gray-700">{unanswered}</p>
-                <p className="text-sm text-gray-600">Unanswered</p>
+              <div className="p-4 bg-slate-700/50 rounded-xl border border-slate-600">
+                <p className="text-2xl font-bold text-slate-300">{unanswered}</p>
+                <p className="text-sm text-slate-400">Unanswered</p>
               </div>
             </div>
           </div>

@@ -60,8 +60,8 @@ const ReportCharts = ({
   return (
     <div className="space-y-8">
       {/* Score Distribution Pie Chart */}
-      <div className="card">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+      <div className="bg-slate-700/30 rounded-2xl p-6 border border-slate-600/50">
+        <h3 className="text-lg font-semibold text-white mb-4">
           Score Distribution
         </h3>
         <ResponsiveContainer width="100%" height={300}>
@@ -82,23 +82,37 @@ const ReportCharts = ({
                 <Cell key={`cell-${index}`} fill={entry.color} />
               ))}
             </Pie>
-            <Tooltip />
+            <Tooltip 
+              contentStyle={{ 
+                backgroundColor: '#1e293b', 
+                border: '1px solid #475569',
+                borderRadius: '8px',
+                color: '#f1f5f9'
+              }}
+            />
           </PieChart>
         </ResponsiveContainer>
       </div>
 
       {/* Performance Bar Chart */}
-      <div className="card">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+      <div className="bg-slate-700/30 rounded-2xl p-6 border border-slate-600/50">
+        <h3 className="text-lg font-semibold text-white mb-4">
           Question Analysis
         </h3>
         <ResponsiveContainer width="100%" height={250}>
           <BarChart data={performanceData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis />
-            <Tooltip />
-            <Legend />
+            <CartesianGrid strokeDasharray="3 3" stroke="#475569" />
+            <XAxis dataKey="name" stroke="#94a3b8" />
+            <YAxis stroke="#94a3b8" />
+            <Tooltip 
+              contentStyle={{ 
+                backgroundColor: '#1e293b', 
+                border: '1px solid #475569',
+                borderRadius: '8px',
+                color: '#f1f5f9'
+              }}
+            />
+            <Legend wrapperStyle={{ color: '#94a3b8' }} />
             <Bar dataKey="Correct" fill={COLORS.correct} />
             <Bar dataKey="Incorrect" fill={COLORS.incorrect} />
             <Bar dataKey="Unanswered" fill={COLORS.unanswered} />
@@ -107,17 +121,24 @@ const ReportCharts = ({
       </div>
 
       {/* Time Analysis */}
-      <div className="card">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+      <div className="bg-slate-700/30 rounded-2xl p-6 border border-slate-600/50">
+        <h3 className="text-lg font-semibold text-white mb-4">
           Time Analysis
         </h3>
         <ResponsiveContainer width="100%" height={250}>
           <BarChart data={timeData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis />
-            <Tooltip />
-            <Legend />
+            <CartesianGrid strokeDasharray="3 3" stroke="#475569" />
+            <XAxis dataKey="name" stroke="#94a3b8" />
+            <YAxis stroke="#94a3b8" />
+            <Tooltip 
+              contentStyle={{ 
+                backgroundColor: '#1e293b', 
+                border: '1px solid #475569',
+                borderRadius: '8px',
+                color: '#f1f5f9'
+              }}
+            />
+            <Legend wrapperStyle={{ color: '#94a3b8' }} />
             <Bar dataKey="Total Time (min)" fill={COLORS.primary} />
             <Bar dataKey="Avg Time/Q (sec)" fill={COLORS.primary} opacity={0.6} />
           </BarChart>
