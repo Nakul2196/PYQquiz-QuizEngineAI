@@ -4,6 +4,11 @@
 
 Upload question papers → AI predicts answers → Take timed tests → Improve performance
 
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3-06B6D4?logo=tailwindcss)
+
 ---
 
 ## ✨ Features
@@ -13,224 +18,102 @@ Upload question papers → AI predicts answers → Take timed tests → Improve 
 - ⏱️ **Timed Tests** - Auto-calculated 2 minutes per question
 - 📊 **Performance Analytics** - Detailed stats and charts
 - 📱 **Responsive Design** - Works perfectly on all devices
-- 🎨 **Premium UI** - Custom-coded with modern design
-- 💾 **Local Storage** - No backend required for basic features
-- 🚀 **Fast & Lightweight** - Optimized for performance
+- 🎨 **Modern Dark UI** - Premium glassmorphism design
+- 📥 **PDF Export** - Download your test reports
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- **React 18** + **TypeScript** - Modern component architecture
+- **Vite** - Lightning-fast build tool
+- **TailwindCSS** - Utility-first styling with custom design system
+- **Zustand** - Lightweight state management
+- **Recharts** - Beautiful analytics charts
+- **React Router** - Client-side routing
+
+### Backend
+- **Python** + **FastAPI** - High-performance API
+- **Google Gemini AI** - Intelligent answer prediction
+- **PyMuPDF / pdfplumber** - Advanced PDF parsing
+- **Pytesseract** - OCR for scanned documents
+- **Docker** - Containerized deployment
 
 ---
 
 ## 🚀 Quick Start
 
-### **1. Install Dependencies**
+### Frontend
 
 ```bash
+# Install dependencies
 npm install
-```
 
-### **2. Run Development Server**
-
-```bash
+# Run development server
 npm run dev
 ```
 
 Visit: `http://localhost:5173`
 
-### **3. Build for Production**
+### Backend
 
 ```bash
-npm run build
-```
+cd backend
 
-Output: `dist/` folder
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run server
+uvicorn app:app --reload --port 8000
+```
 
 ---
 
-## 🔧 Environment Variables (Optional)
+## 📦 Project Structure
 
-Create `.env` file for AI features:
-
-```env
-VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ```
-
-Get your API key: https://makersuite.google.com/app/apikey
+├── src/
+│   ├── components/     # Reusable UI components
+│   │   ├── Navbar.tsx
+│   │   ├── QuestionCard.tsx
+│   │   ├── Timer.tsx
+│   │   └── ReportCharts.tsx
+│   ├── pages/          # Route pages
+│   │   ├── Upload.tsx
+│   │   ├── Test.tsx
+│   │   └── Results.tsx
+│   ├── store/          # Zustand state management
+│   └── utils/          # Helper functions & API client
+├── backend/            # Python FastAPI backend
+│   ├── app.py
+│   ├── Dockerfile
+│   └── requirements.txt
+└── render.yaml         # Render deployment config
+```
 
 ---
 
-## 📦 Tech Stack
+## 🎨 Design Highlights
 
-### **Frontend:**
-- React 18 + TypeScript
-- Vite (Build tool)
-- TailwindCSS (Styling)
-- Zustand (State management)
-- React Router (Navigation)
-
-### **Libraries:**
-- PDF.js (PDF parsing)
-- Tesseract.js (OCR)
-- Recharts (Analytics charts)
-- jsPDF (PDF export)
-- Google Generative AI (Answer prediction)
-
-### **Backend (Optional):**
-- Python + FastAPI
-- PyMuPDF, pdfplumber (PDF parsing)
-- PIL, pytesseract (Image OCR)
+- **Dark Theme** - Modern slate-based color palette
+- **Glassmorphism** - Backdrop blur and transparency effects
+- **Micro-animations** - Smooth transitions and hover states
+- **Responsive** - Mobile-first design approach
+- **Accessibility** - Proper contrast ratios and focus states
 
 ---
 
 ## 🌐 Deployment
 
-### **Deploy to Render (100% Free) - 3 Simple Steps:**
-
-#### **1. Deploy Backend:**
-- Go to: https://render.com → New + → Web Service
-- Build: `pip install -r requirements.txt`
-- Start: `cd backend && uvicorn app:app --host 0.0.0.0 --port $PORT`
-- Add env: `GEMINI_API_KEY` = Your API key
-- Copy the backend URL
-
-#### **2. Deploy Frontend:**
-- New + → Static Site
-- Build: `npm install && npm run build`
-- Publish: `dist`
-- Add env: `VITE_API_URL` = Your backend URL
-
-#### **3. Test!**
-- Visit your frontend URL
-- Upload PDF and take a quiz!
-
-### **📖 Complete Guide:**
-
-See **`DEPLOYMENT_RENDER.md`** for detailed step-by-step instructions with all commands!
-
----
-
-## 📖 Usage
-
-### **1. Upload Question Paper**
-- Choose PDF or Image format
-- Upload your JEE/NEET question paper
-- Enable AI prediction (optional)
-
-### **2. Processing**
-- AI extracts all questions
-- Predicts correct answers
-- Generates timed test
-
-### **3. Take Test**
-- Attempt all questions
-- Auto-submit when time expires
-- Track your progress
-
-### **4. Review Results**
-- View your score
-- Compare with AI predictions
-- Analyze performance
-- Export report as PDF
-
----
-
-## 🎨 Design System
-
-- **Colors:** Black & white base with electric indigo accent (#6366F1)
-- **Typography:** Apple-inspired SF Pro Display style
-- **Animations:** Smooth micro-interactions
-- **Effects:** Glassmorphism, backdrop blur
-- **Layout:** iOS-inspired sleek design
-
----
-
-## 🤖 AI Integration
-
-### **Answer Prediction:**
-Uses Google Gemini 1.5 Flash to:
-- Analyze each question
-- Predict correct answers
-- Provide confidence scores
-- Enable auto-evaluation
-
-### **Parsing:**
-- Chunked processing for large PDFs
-- Multi-format support
-- Fallback to regex parser
-
----
-
-## 🔐 Security
-
-- Client-side processing (no data stored on servers)
-- localStorage for session data
-- API keys in environment variables
-- No user authentication required
-
----
-
-## 📱 Browser Support
-
-- Chrome/Edge (recommended)
-- Firefox
-- Safari
-- Mobile browsers
-
----
-
-## 🛠️ Development
-
-### **Project Structure:**
-
-```
-├── src/
-│   ├── components/     # Reusable components
-│   ├── pages/          # Route pages
-│   ├── store/          # State management
-│   └── utils/          # Helper functions
-├── api/                # Vercel serverless functions
-├── backend/            # Python backend (optional)
-├── public/             # Static assets
-└── dist/               # Production build
-```
-
-### **Available Scripts:**
-
-```bash
-npm run dev        # Development server
-npm run build      # Production build
-npm run preview    # Preview production build
-npm run lint       # Run ESLint
-```
-
----
-
-## 🐛 Troubleshooting
-
-### **Build fails:**
-```bash
-rm -rf node_modules dist
-npm install
-npm run build
-```
-
-### **PDF not parsing:**
-- Check PDF format (digital vs scanned)
-- Try image upload instead
-- Ensure backend is running (if using)
-
-### **AI not working:**
-- Verify `VITE_GEMINI_API_KEY` is set
-- Check API key is valid
-- Review browser console for errors
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+Deployed on **Render** with:
+- Docker containerized backend
+- Static site frontend
+- Automatic CI/CD from GitHub
 
 ---
 
@@ -240,22 +123,4 @@ MIT License - feel free to use for personal or commercial projects.
 
 ---
 
-## 🙏 Acknowledgments
-
-- Google Gemini AI for answer prediction
-- PDF.js for PDF parsing
-- Tesseract.js for OCR
-- Tailwind CSS for styling
-- React community
-
----
-
-## 📧 Contact
-
-For issues or questions, please open an issue on GitHub.
-
----
-
-**Made with ❤️ for JEE/NEET aspirants**
-
-**Star ⭐ this repo if you find it helpful!**
+**Made with ❤️ by Bharat**
